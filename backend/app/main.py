@@ -3,6 +3,7 @@ from fastapi import FastAPI
 import os, sqlite3, pathlib
 from .routers_auth import router as auth_router, init_db as init_auth_db
 from .routers_uploads import router as upload_router, init_db as init_uploads_db
+from fastapi.middleware.cors import CORSMiddleware
 
 BASE = pathlib.Path(__file__).resolve().parent
 CORE_DB = str(BASE / "core.db")
@@ -22,3 +23,4 @@ def create_app():
     return app
 
 app = create_app()
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
